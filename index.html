@@ -3,142 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <title>Document</title>
+    <meta name="description" content="Guess the daily Re:Zero character. A new character every day.">
+    <meta name="theme-color" content="#0d0b1a">
+    <title>ReZerodle · Daily Re:Zero character guessing game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="custom-body">
+<body>
+    <div class="bg" aria-hidden="true"></div>
 
-    <!-- HEADER OF THE WEBSITE -->
-    <!-- TODO: CHANGE THIS TO AN IMAGE LATER AND MAKE CLICKABLE -->
-    <div class="container mx-auto header-container">
-        <img src="img/rezerodle_title.png">
-    </div>
+    <header class="topbar">
+        <button class="icon-btn" id="help-btn" aria-label="How to play" title="How to play">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        </button>
+        <a href="./" class="logo" aria-label="ReZerodle home">
+            <img src="img/rezerodle_title.png" alt="ReZerodle">
+        </a>
+        <button class="icon-btn" id="stats-btn" aria-label="Statistics" title="Statistics">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17V11"/><path d="M13 17V7"/><path d="M18 17v-4"/></svg>
+        </button>
+    </header>
 
-    <!-- THE MAIN DIV THAT HANDLES THE BODY -->
-    <div class="container main-container">
-
-        <!-- ALL OF THE SMALLER DIVS ARE IN HERE -->
-        <div class="sub-container">
-
-            <!-- CONTAINS THE GAME TEXT AT THE TOP -->
-            <!-- WILL INCLUDE HINTS IN THE FUTURE -->
-            <div class="game">
-                <span>
-                    <div class="fancy-background">
-                        <div>
-                            <span>Guess today's Re:Zero character!!</span>
-                        </div>
-                    </div>
-                </span>
+    <main class="wrap">
+        <!-- Quick stats bar -->
+        <section class="chips" aria-label="Your progress">
+            <div class="chip" title="Current streak">
+                <span class="chip-icon">🔥</span>
+                <span class="chip-value" id="chip-streak">0</span>
+                <span class="chip-label">streak</span>
             </div>
-
-            <!-- CONTAINS ALL OF THE ANSWER-TYPE DIVS -->
-            <div class="answers">
-                <!-- CONTAINS GUESS BOX -->
-                <div class="guessbox">
-                    <div class="content">
-                        <div class="search">
-                            <input type="text" placeholder="Type name here..." autofocus>
-                        </div>
-                        <div class="options">
-                            <!-- OPTIONS ADDED HERE EXAMPLE OPTION BELOW NOW DONE AUTOMATICALLY WITH JAVASCRIPT -->
-                            <!-- <div class="character-item">
-                                <div class="character-select">
-                                    <div>
-                                        <img src="img/miku.jpg">
-                                    </div>
-                                    <div>
-                                        Miku
-                                    </div>
-                                </div>
-                            </div> -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CONTAINS THE USER GUESSES -->
-                <!-- AND THE FANCY HEADER -->
-                <div class="guessed-answers">
-                    <div class="guessed-answers-header">
-                        <div class="square-container" style="margin-bottom: 0rem;">
-                            <div class="square square-header-tile">
-                                <div class="square-content">Character</div>
-                                <hr>
-                            </div>
-                            <div class="square square-header-tile">
-                                <div class="square-content">Gender</div>
-                                <hr>
-                            </div>
-                            <div class="square square-header-tile">
-                                <div class="square-content">Race</div>
-                                <hr>
-                            </div>
-                            <div class="square square-header-tile">
-                                <div class="square-content">Height</div>
-                                <hr>
-                            </div>
-                            <div class="square square-header-tile">
-                                <div class="square-content">Age</div>
-                                <hr>
-                            </div>
-                            <div class="square square-header-tile">
-                                <div class="square-content">Afiliation</div>
-                                <hr>
-                            </div>
-                            <div class="square square-header-tile">
-                                <div class="square-content">Elemental Affinity</div>
-                                <hr>
-                            </div>
-                            <div class="square square-header-tile">
-                                <div class="square-content">Divine Protection</div>
-                                <hr>
-                            </div>
-                            <div class="square square-header-tile">
-                                <div class="square-content">Authority</div>
-                                <hr>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="guessed-answers-container">
-                        <div class="user-answer">
-                            
-                        </div>
-
-                        
-                    </div>
-                    
-                </div>
-
+            <div class="chip" title="Best streak">
+                <span class="chip-icon">🏆</span>
+                <span class="chip-value" id="chip-best">0</span>
+                <span class="chip-label">best</span>
             </div>
+            <div class="chip" title="Today's puzzle number">
+                <span class="chip-icon">📅</span>
+                <span class="chip-value" id="chip-day">#0</span>
+                <span class="chip-label">puzzle</span>
+            </div>
+            <div class="chip" title="Guesses today">
+                <span class="chip-icon">🎯</span>
+                <span class="chip-value" id="chip-guesses">0</span>
+                <span class="chip-label">guesses</span>
+            </div>
+        </section>
 
-            <div class="win-screen fancy-background" style="display: none;">
-                <div class="yay">
-                    <h1>You answered correctly!</h1>
-                </div>
-                <div class="yay-image">
-                    <img src="https://c.tenor.com/KA_7-nP-MbAAAAAC/tenor.gif">
-                </div>
-                <div class="timer-info">
-                    <div class="timer-title">Next character in</div>
-                    <div class="countdown">
-                        <ul>
-                            <li><span id="hours">00</span></li>
-                            <li class="separator">:</li>
-                            <li><span id="minutes">00</span></li>
-                            <li class="separator">:</li>
-                            <li><span id="seconds">00</span></li>
-                        </ul>
-                    </div>
+        <!-- Prompt + search -->
+        <section class="card prompt-card" id="play-card">
+            <h1 class="prompt-title">Guess today's <span class="accent">Re:Zero</span> character</h1>
+            <p class="prompt-sub" id="prompt-sub">Type a name to start. Each guess shows you how close you are.</p>
+
+            <div class="search" id="search">
+                <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="text" id="search-input" placeholder="Type a character name…" autocomplete="off" spellcheck="false"
+                       role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autofocus>
+                <kbd class="search-kbd">Enter</kbd>
+                <ul class="options" id="options" role="listbox" hidden></ul>
+            </div>
+        </section>
+
+        <!-- Win card -->
+        <section class="card win-card" id="win-card" hidden>
+            <div class="win-badge">Solved!</div>
+            <div class="win-answer">
+                <img id="win-portrait" alt="">
+                <div>
+                    <div class="win-label">Today's character was</div>
+                    <div class="win-name" id="win-name"></div>
+                    <div class="win-meta" id="win-meta"></div>
                 </div>
             </div>
+            <div class="win-actions">
+                <button class="btn btn-primary" id="share-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+                    Share result
+                </button>
+                <button class="btn btn-ghost" id="win-stats-btn">View stats</button>
+            </div>
+            <div class="countdown">
+                <span class="countdown-label">Next character in</span>
+                <span class="countdown-time" id="countdown">--:--:--</span>
+            </div>
+        </section>
+
+        <!-- Legend -->
+        <section class="legend" id="legend" hidden>
+            <span><i class="dot dot-correct"></i>Correct</span>
+            <span><i class="dot dot-partial"></i>Partial</span>
+            <span><i class="dot dot-incorrect"></i>Wrong</span>
+            <span><i class="dot dot-arrow">▲</i>Higher</span>
+            <span><i class="dot dot-arrow">▼</i>Lower</span>
+        </section>
+
+        <!-- Guess grid -->
+        <section class="board" id="board" hidden>
+            <div class="board-scroll">
+                <div class="row row-header">
+                    <div class="cell-h">Character</div>
+                    <div class="cell-h">Gender</div>
+                    <div class="cell-h">Race</div>
+                    <div class="cell-h">Height</div>
+                    <div class="cell-h">Age</div>
+                    <div class="cell-h">Affiliation</div>
+                    <div class="cell-h">Elemental Affinity</div>
+                    <div class="cell-h">Divine Protection</div>
+                    <div class="cell-h">Authority</div>
+                </div>
+                <div id="rows"></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Fan-made game inspired by loldle. Not affiliated with Re:Zero or its publishers.
+            <br>Your stats are saved in this browser.
+        </footer>
+    </main>
+
+    <!-- Stats modal -->
+    <dialog class="modal" id="stats-modal" aria-labelledby="stats-title">
+        <form method="dialog"><button class="modal-close" aria-label="Close">&times;</button></form>
+        <h2 id="stats-title">Statistics</h2>
+        <div class="stat-grid">
+            <div class="stat"><div class="stat-value" id="st-played">0</div><div class="stat-label">Played</div></div>
+            <div class="stat"><div class="stat-value" id="st-winpct">0</div><div class="stat-label">Win %</div></div>
+            <div class="stat"><div class="stat-value" id="st-streak">0</div><div class="stat-label">Current streak</div></div>
+            <div class="stat"><div class="stat-value" id="st-max">0</div><div class="stat-label">Best streak</div></div>
         </div>
-    </div>
+        <div class="stat-row">
+            <div><span class="muted">Average guesses</span> <strong id="st-avg">–</strong></div>
+            <div><span class="muted">Best solve</span> <strong id="st-bestsolve">–</strong></div>
+        </div>
+
+        <h3>Last 14 days</h3>
+        <div class="calendar" id="st-calendar"></div>
+
+        <h3>Guess distribution</h3>
+        <div class="dist" id="st-dist"></div>
+
+        <div class="modal-foot" id="stats-foot">
+            <div class="countdown small">
+                <span class="countdown-label">Next character</span>
+                <span class="countdown-time" id="countdown-modal">--:--:--</span>
+            </div>
+            <button class="btn btn-primary" id="share-btn-modal" hidden>Share</button>
+        </div>
+    </dialog>
+
+    <!-- Help modal -->
+    <dialog class="modal" id="help-modal" aria-labelledby="help-title">
+        <form method="dialog"><button class="modal-close" aria-label="Close">&times;</button></form>
+        <h2 id="help-title">How to play</h2>
+        <p>Guess today's Re:Zero character. There's no guess limit, but your aim is to solve it in as few guesses as you can.</p>
+        <p>After each guess, every attribute is colored to show how close it is to the answer:</p>
+        <ul class="help-list">
+            <li><i class="dot dot-correct"></i><span><strong>Green</strong>: exact match.</span></li>
+            <li><i class="dot dot-partial"></i><span><strong>Orange</strong>: partial match (some races or elements overlap).</span></li>
+            <li><i class="dot dot-incorrect"></i><span><strong>Red</strong>: no match.</span></li>
+            <li><i class="dot dot-arrow">▲</i><span><strong>Arrows</strong>: the answer's height or age is higher or lower.</span></li>
+        </ul>
+        <p>A new character appears every day at midnight (your local time). Solve on consecutive days to build your 🔥 streak.</p>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="javascript/character_data.js"></script>
+    <script src="javascript/app.js"></script>
 </body>
-
-<script src="javascript/options_logic.js"></script>
-<script src="javascript/countdown.js"></script>
-<script src="javascript/character_data.js"></script>
-
 </html>
